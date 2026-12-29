@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<!-- Three.js r160 · The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf9f3">
+<title>地标展厅 · 学园都市</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#143541;--faint:#607777;--teal:#106961;--accent:#dd642f;--paper:#fffef9;--rule:#dcded4;--mist:#e3f0ea;--sans:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;--num:"Bahnschrift","Arial",sans-serif}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:14px var(--sans)}
+body{overflow:hidden;display:flex;flex-direction:column}
+h1,h2,p{margin:0}
+a,button,select{color:inherit;font:inherit;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+button,a,select,input{transition:background .16s,color .16s}
+button:hover,a:hover{color:var(--teal)}
+button:hover{background:var(--mist)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+header{height:80px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.2vw,56px);position:relative;z-index:2;flex:none}
+.brand{display:inline-flex;align-items:center;font-weight:700;font-size:19px;line-height:1.3;letter-spacing:.025em}
+.brand svg{width:44px;margin-right:12px;color:var(--teal)}
+.brand b{font-size:16px;color:var(--teal);font-weight:500;margin-left:7px}
+.brand small{display:block;letter-spacing:.14em;font:10px var(--num);letter-spacing:.127em;color:var(--faint);margin-top:5px}
+nav{display:flex;align-items:center;gap:7px;position:absolute;left:50%;transform:translateX(-50%)}
+nav button,.tools button{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font:26px/1 var(--num)}
+nav label{position:relative}
+nav i{position:absolute;right:12px;top:7px;font:17px Arial;pointer-events:none}
+select{font-weight:600;appearance:none;padding:7px 32px 7px 17px;border:1px solid var(--rule);background:var(--paper);height:39px;width:221px;border-radius:42px}
+.back{font-size:13px;font-weight:600}
+.back span{color:var(--accent);margin-left:7px;font-size:17px}
+main{flex:1;display:grid;grid-template-columns:1fr clamp(330px,25.4vw,390px);min-height:0}
+#frame{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 46% 44%,#fcfbef,#eff4e9 40%,#e3ede9 79%,#dceae6);--sub:#486968;--line:#48736a66;--grid:#466b6620;--bg:#fffefece;--fg:var(--ink);color:var(--sub);transition:color .15s;user-select:none;min-height:0}
+#frame.dark{background:radial-gradient(ellipse at 55% 54%,#1f4051,#102838 70%,#091c2c);--sub:#c0e2de;--line:#a1d2cc80;--grid:#9ce7da1f;--bg:#183849ce;--fg:#fffdf0}
+#frame:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--grid) .97px,transparent 1px);background-size:19px 19px;pointer-events:none;z-index:-1;mask-image:linear-gradient(95deg,#000c,#0005,#000b)}
+#screen{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:none}
+#screen:active{cursor:grabbing}
+#fig,.tools,#scale,.hint,.viewButtons,#status,.line{position:absolute}
+.line{width:14px;height:14px;pointer-events:none;border:0 solid var(--line)}
+.tl{top:18px;left:18px;border-top-width:1px;border-left-width:1px}
+.tr{top:18px;right:18px;border-top-width:1px;border-right-width:1px}
+.bl{bottom:18px;left:18px;border-bottom-width:1px;border-left-width:1px}
+.br{bottom:18px;right:18px;border-bottom-width:1px;border-right-width:1px}
+#fig{left:34px;top:35px;font:12px var(--num);display:flex;gap:8px;align-items:center;letter-spacing:.12em;pointer-events:none}
+#fig i{background:var(--accent);width:8px;height:8px;border-radius:50%}
+#fig strong{font-size:13px;margin-left:6px;font-weight:600;letter-spacing:.145em}
+.tools{top:30px;right:32px;display:flex;gap:7px}
+.tools button{background:var(--bg);color:var(--sub);border:1px solid var(--grid)}
+.tools button:hover,.tools button[aria-pressed=true]{color:#fff;background:var(--teal)}
+.tools svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.viewButtons{bottom:52px;left:50%;transform:translateX(-50%);display:flex;gap:2px;white-space:nowrap;border-radius:45px;padding:5px;background:var(--bg);box-shadow:0 4px 15px #1837290d;backdrop-filter:blur(12px);border:1px solid var(--grid);color:var(--fg);font-size:13px}
+.viewButtons button{padding:9px 18px;border-radius:32px;color:inherit}
+.viewButtons button:hover{background:var(--grid)}
+.viewButtons [data-view][aria-pressed=true]{color:white;background:var(--teal)}
+.dark .viewButtons [data-view][aria-pressed=true]{color:#112c38;background:#96d7c2}
+.hint{bottom:24px;width:100%;text-align:center;font-size:11px;letter-spacing:.07em;pointer-events:none}
+#scale{bottom:35px;left:36px;font:12px var(--num);text-align:center;pointer-events:none}
+#scale i{margin-top:5px;display:block;background:linear-gradient(to right,currentColor 0% 25%,transparent 25% 50%,currentColor 50% 75%,transparent 75%);height:5px;border:1px solid currentColor;width:80px}
+#status{top:20%;left:50%;transform:translateX(-50%);font-size:14px;color:white;background:#153342e8;border-radius:6px;padding:12px 17px;text-align:center;pointer-events:none}
+aside{border-left:1px solid var(--rule);overflow:auto;padding:0 clamp(22px,2.3vw,36px);display:flex;flex-direction:column;gap:0;scrollbar-width:thin}
+aside>*{flex:none}
+.card{padding-top:clamp(22px,4vh,56px)}
+#tag{font:600 12px var(--num);letter-spacing:.11em;margin-bottom:8px;color:var(--teal)}
+h1{font-size:clamp(24px,2.2vw,33px);font-weight:700;letter-spacing:.01em;line-height:1.5}
+#note{font-size:13px;line-height:1.78;margin-top:9px;color:#546968}
+.summary{display:flex;align-items:baseline;gap:6px;justify-content:space-between;color:var(--faint);font:12px var(--num),var(--sans);padding:16px 0 23px}
+.rows,.cut{border-top:1px solid var(--rule);padding:18px 0}
+.row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;height:29px}
+h2{font-size:15px}
+#show,.solo{font-size:12px;color:var(--teal);border-radius:5px;padding:4px 7px}
+#layers{display:grid;gap:3px}
+.layer{display:flex;gap:8px;align-items:center}
+.layer label{flex:1;display:flex;align-items:center;gap:10px;min-height:32px;cursor:pointer;font-size:13px}
+.layer input{width:16px;height:16px;margin:0;accent-color:var(--teal);cursor:pointer}
+.layer input:not(:checked)+span{color:var(--faint);text-decoration:line-through}
+.solo{border:1px solid #d7e5dc}
+#axis{display:flex;border-radius:17px;border:1px solid var(--rule);padding:2px;font-size:12px}
+#axis button{border-radius:16px;padding:4px 10px;color:var(--faint)}
+#axis [aria-pressed=true]{background:var(--mist);color:var(--teal);font-weight:700}
+.slider{padding:6px 0 10px;display:flex;align-items:center;gap:12px}
+#clip{min-width:70px;flex:1;accent-color:var(--teal);margin:0;height:22px;cursor:pointer;touch-action:none}
+#amount{min-width:35px;text-align:right;font:13px var(--num)}
+#extra button{padding:6px 12px;margin:3px 0;font-size:12px;border-radius:6px;color:var(--teal);border:1px solid #b8cdc3}
+.end{margin-top:auto;display:grid;grid-template-columns:1.04fr 1fr;gap:10px;padding:4px 0 clamp(20px,3.5vh,50px)}
+.end a{border:1px solid var(--teal);border-radius:30px;padding:12px 5px;font-size:13px;text-align:center;color:var(--teal);font-weight:600;white-space:nowrap}
+.end a span{margin-left:6px}
+.end a:hover{background:var(--mist)}
+#visit{background:var(--teal);color:white}
+#visit:hover{background:#104c47}
+@media(max-height:770px){header{height:65px}.card{padding-top:19px}#tag{margin-bottom:2px}h1{font-size:26px}.rows,.cut{padding:11px 0}.summary{padding:12px 0 16px}.end{padding-bottom:16px}.layer label{min-height:29px}.viewButtons{bottom:41px}.hint{bottom:19px}.tools{top:22px}#fig{top:30px}}
+@media(max-width:1050px){#scale{bottom:22px;left:27px}nav{left:56%}.viewButtons button{padding:9px 13px}#fig strong{display:none}}
+@media(max-width:830px){.back{display:none}nav{position:static;transform:none}header{padding:0 14px}.brand{font-size:17px}.brand b{font-size:14px}.brand small{font-size:9px}.viewButtons button{padding:9px 12px}#scale{display:none}.tools{right:22px;gap:4px}#fig{left:24px}.hint{font-size:10px}}
+@media(max-width:715px) and (orientation:portrait),(max-width:570px){
+ body{overflow:auto;display:block}header{position:sticky;top:0;height:59px;background:var(--paper);padding:0 12px}.brand svg{width:31px;margin-right:6px}.brand small,.brand b{display:none}.brand{font-size:14px;white-space:nowrap}nav{gap:3px}nav button{width:28px;height:32px;font-size:23px}select{font-size:12px;width:164px;height:34px;padding:5px 21px 5px 10px}nav i{top:3px;right:8px}
+ main{display:block}#frame{position:sticky;top:59px;z-index:1;height:clamp(265px,46dvh,540px);border-bottom:1px solid var(--rule)}aside{display:grid;grid-template-columns:1fr;overflow:visible;padding:0 20px 20px;border:0}
+ .line,.hint{display:none}.tools{top:12px;right:13px;gap:5px}.tools button{width:32px;height:32px}#fig{top:21px;left:17px;font-size:11px}.viewButtons{bottom:13px;padding:3px;font-size:12px}.viewButtons button{padding:7px 14px}
+ .card{padding-top:16px}h1{font-size:22px}#tag{font-size:10px;margin:0}#note{font-size:13px;margin-top:4px}.summary{padding:10px 0 13px}.rows,.cut{padding:10px 0}.end{padding:8px 0 22px}#scale{display:none}
+}
+@media(max-width:355px){.brand span{display:none}}
+@media(max-height:485px) and (min-width:571px){header{height:48px}.brand svg{width:32px}main{grid-template-columns:1fr 256px}aside{padding:0 14px}.tools button{height:29px;width:29px}.tools{top:9px;right:9px}#fig{top:18px;left:10px}.line,.hint{display:none}.viewButtons{bottom:9px;padding:3px;font-size:11px}.viewButtons button{padding:6px 11px}.end a{font-size:11px}}
+body.wide #frame{position:fixed;inset:0;z-index:5;height:100dvh}
+body.wide{overflow:hidden}
+</style>
+<meta name="description" content="放课后的风 · 学园都市。自由漫游 23 个学区，乘坐电车和巴士，走进 82 座场馆。非官方同人 3D 互动导览。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23097b75'/%3E%3Cpath d='M16 5v22M5 16h22M6 27L26 5' stroke='%23fffce3' stroke-width='2'/%3E%3C/svg%3E">
+<script defer src="assets/three-40e095ec567a52c0.js"></script>
+<script defer src="assets/studio-4b497d07ce09a27e.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="guide.html" title="回到漫游手册">
+<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"><path d="M22 18L3 10v20l19 11 21-11v-9L22 32L3 22M22 32v9M3 10l19-8 21 9-21 9M43 11v10M22 20v5"/></g><path d="M31 10l-9 4-8-4 8-3Z" fill="#e77043"/></svg>
+<span>学园都市 <b>地标展厅</b><small>ACADEMY CITY　 /　 MODEL GALLERY</small></span></a>
+<nav><button id="prev" title="上一个模型" aria-label="上一个模型">‹</button><label><select id="select" aria-label="选择模型"></select><i>⌄</i></label><button id="next" title="下一个模型" aria-label="下一个模型">›</button></nav>
+<a class="back" href="guide.html">漫游手册 <span>↗</span></a>
+</header>
+<main>
+<section id="frame" aria-label="模型视窗">
+<canvas id="screen" tabindex="0" aria-label="拖动旋转，滚轮缩放，右键平移"></canvas>
+<div class="line tl"></div><div class="line tr"></div><div class="line bl"></div><div class="line br"></div>
+<div id="fig"><i></i><span id="num">01</span> / <span id="totalItems">104</span> <strong id="en"></strong></div>
+<div class="tools">
+<button id="turn" title="自动转台（空格）" aria-label="自动转台" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 8C-2 9 0 17 12 17s14-9 0-9M14 5l-3 3 3 3"/></svg></button>
+<button id="tone" title="明暗背景（N）" aria-label="明暗背景" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path fill="currentColor" stroke="none" d="M12 4a8 8 0 0 1 0 16Z"/></svg></button>
+<button id="snap" title="保存透明底 PNG（P）" aria-label="保存透明底 PNG"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button>
+<button id="big" title="展开视窗（F）" aria-label="展开视窗" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+<div class="viewButtons"><button data-view="whole">全貌</button><button data-view="front">正视</button><button data-view="plan">俯视</button><button data-view="inner" id="inside">看内部</button></div>
+<div id="scale"><span></span><i></i></div>
+<div class="hint">拖动旋转　·　滚轮缩放　·　右键平移</div>
+<p id="status" role="status">正在装配模型…</p>
+</section>
+<aside>
+<div class="card">
+<div id="tag"></div>
+<h1 id="title"></h1><p id="note"></p>
+<div class="summary"><span id="size"></span><span id="parts"></span></div>
+</div>
+<section class="rows">
+<div class="row"><h2>分层查看</h2><button id="show">全部显示</button></div>
+<div id="layers"></div>
+</section>
+<section class="cut">
+<div class="row"><h2>剖切</h2><div id="axis"><button data-axis="off">关闭</button><button data-axis="y">水平</button><button data-axis="z">纵向</button></div></div>
+<label class="slider"><input type="range" id="clip" min="1" max="100" value="100" aria-label="剖切面位置"><output id="amount">100%</output></label>
+<div id="extra"><button id="skin">换白石外墙</button><button id="open">打开车门</button><button id="pause">暂停运转</button></div>
+</section>
+<div class="end">
+<a id="visit" target="academy">到现场 <span>↗</span></a>
+<a id="save" href="guide.html#models">地标目录 <span>↗</span></a>
+</div>
+</aside>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
