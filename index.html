@@ -1018,6 +1018,31 @@ body.inside #city:active{cursor:grabbing!important}
 
 <script defer src="assets/three-40e095ec567a52c0.js"></script>
 <script defer src="assets/index-3b311fca332cb8bb.js"></script>
+<style id="launch-layout">
+/* Leave the airship control its own space beside the launch controls on tablet widths. */
+@media (min-width:851px) and (max-width:1339px) and (min-height:521px) {
+  #home .launch { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:clamp(455px,46vw,555px); }
+  #home .launch button { margin:0;justify-content:center;padding:9px 12px;min-height:45px;border-radius:24px;gap:8px;font-size:15px; }
+  #home .launch .dayGo small { display:none }
+  #home .launch .textbtn { background:#0d334359;border:1px solid #fff5 }
+  #home .launch .textbtn:hover { background:#fff3 }
+  #edition {bottom:max(7.4vh,48px)}
+}
+@media (min-width:756px) and (max-width:850px), (min-width:756px) and (max-width:1100px) and (max-height:520px) {
+  #home .launch {gap:7px}
+  #home .launch button {font-size:13px;padding:8px 10px;gap:5px;min-height:40px}
+  #home .launch .dayGo small {display:none}
+}
+@media (max-width:755px) and (min-width:481px) {
+  #home .launch {grid-template-columns:repeat(3,minmax(0,1fr));max-width:min(495px,calc(100vw - 55px))}
+  #home .launch .primary {grid-column:auto}
+  #home .launch button {font-size:14px;min-height:40px;gap:6px;padding:7px 10px;justify-content:center}
+}
+@media (max-width:480px) {
+  #home .launch {grid-template-columns:1fr 1fr}
+  #home .launch .textbtn {grid-column:auto;min-height:36px}
+}
+</style>
 </head>
 <body class="cover"><noscript><div style="position:fixed;z-index:1000;inset:0;padding:10vh 8vw;color:#143f49;background:#fffdf5">请启用 JavaScript 后重新打开学园都市。</div></noscript>
 <canvas id="city" aria-label="学园都市三维漫游，拖动鼠标环顾，WASD 移动"></canvas>
