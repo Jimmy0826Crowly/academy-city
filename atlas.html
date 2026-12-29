@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142f3b">
+<title>馆内图册 · 学园都市</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#132f3f;--muted:#546b72;--sea:#086d67;--mint:#d8eee6;--cream:#faf8f2;--orange:#a04325;--line:#cfdcd6;--mast:75px;--gutter:clamp(22px,3.02vw,64px);color:var(--ink);font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--cream);font-size:14px;-webkit-text-size-adjust:100%}
+body{margin:0}a,button,input{font:inherit;color:inherit}button,a{text-decoration:none;cursor:pointer;touch-action:manipulation}button{background:transparent;border:0;padding:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #df8548;outline-offset:2px}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled),a:hover{color:var(--sea)}[hidden]{display:none!important}small,.rule span,#stamp,#place{font-family:Bahnschrift,'Microsoft YaHei UI',sans-serif;font-weight:600;font-variant-numeric:tabular-nums}h1,h2,h3,p{margin:0}img{display:block;max-width:100%}p{color:var(--muted);line-height:1.8}#page:focus{outline:none}
+.mast{height:var(--mast);position:sticky;top:0;background:#112e3d;color:#fdf9ed;z-index:9;display:flex;align-items:center;gap:28px;padding:0 var(--gutter) 0 24px}
+.identity,.mast nav,.paging,.scope,.title,#place,.rule,.pathTitle,.entry,.floorNav,.modes,.steps,.strip,.files a,.credit{display:flex;align-items:center}
+.identity{gap:13px;flex:none}.identity svg{width:37px}.identity strong{display:block;font-size:18px;letter-spacing:1.4px}.identity small{display:block;font-size:10px;color:#a9c7cc;letter-spacing:1.68px;margin-top:4px}
+.stats{display:flex;gap:22px;color:#bdd4d3;font-size:12px;margin-left:20px}.stats b{font:500 17px Bahnschrift,sans-serif;color:#fff;margin-right:6px}
+.mast nav{margin-left:auto;gap:24px;font-size:13px}.mast a:hover{color:#90e9cd}.mast .city{color:#132f3e;background:#92e2c8;font-weight:bold;padding:11px 17px;border-radius:8px}.mast .city:hover{background:#c2fcdb;color:#0c4c4a}
+#drawer{display:none}.gridRoot{display:grid;grid-template-columns:clamp(258px,21.5vw,339px) minmax(0,1fr)}
+#browse{background:#e9eeea;position:sticky;top:var(--mast);height:calc(100dvh - var(--mast));display:flex;flex-direction:column;border-right:1px solid var(--line);padding:21px 16px 0;overflow:hidden}
+.query{display:flex;gap:8px;border-radius:10px;background:#fff;padding:10px 13px;border:1px solid var(--line);align-items:center}.query:focus-within{box-shadow:0 0 0 2px #158077}.query svg{display:block;width:17px;height:17px;fill:none;stroke:var(--sea);stroke-width:2}
+#query{font-size:13px;background:none;border:none;outline:none;min-width:0;flex:1}
+#areas{display:grid;grid-template-columns:repeat(6,minmax(21px,1fr));gap:5px;margin-top:15px}
+#areas button{padding:7px 0 6px;background:#ffffff9e;font:bold 13px Bahnschrift,'Microsoft YaHei UI',sans-serif;border-radius:6px;color:#345060}#areas button:first-child{font-size:12px}
+#areas button:hover{background:#cbdfd8}#areas .picked{background:#136660;color:white}
+.scope{justify-content:space-between;padding:21px 4px 12px;font-size:13px}.scope small{color:#42626b;font-size:12px}
+.shelf{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:5px;margin-right:-8px;padding-bottom:30px}
+.shelf>button{width:100%;padding:8px;display:flex;gap:11px;text-align:left;align-items:center;min-height:68px;line-height:1.52;border:1px solid transparent;border-radius:10px}
+.shelf img{width:68px;flex:0 0 68px;height:47px;border-radius:5px;object-fit:cover}
+.shelf b{font-size:13px;display:block;overflow-wrap:anywhere}.shelf small{display:block;margin-top:3px;font-size:11px;color:var(--muted)}.shelf button:hover{background:#f7f9f7}.shelf button.active{background:#fff;border-color:#94cbb8;color:#135e59;box-shadow:0 3px 9px #102f3609}
+#page{width:100%;max-width:1632px;min-width:0;margin:0 auto;padding:clamp(20px,2.3vw,39px) var(--gutter) 14px}
+.title,.pathTitle{justify-content:space-between;gap:18px}#place{color:var(--sea);font-size:13px;letter-spacing:.78px;gap:11px;flex-wrap:wrap}#place em{font:600 12px Bahnschrift,'Microsoft YaHei UI',sans-serif;color:#495f69;border-left:1px solid #b5c9c3;padding-left:11px}
+.title h1{font-size:clamp(25px,2.56vw,46px);line-height:1.25;letter-spacing:-.43px;margin:6px auto 0}
+.paging{gap:8px}.paging button{border:1px solid var(--line);background:#fff;border-radius:50%;width:39px;height:39px;font-size:21px}.paging button:hover{background:var(--mint)}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) clamp(255px,22.8vw,344px);gap:clamp(18px,2.08vw,36px);margin-top:21px}
+.hero{min-width:0}.modes{gap:6px;flex-wrap:wrap;background:transparent;margin-bottom:12px}
+.modes button,.floorNav button,.addition button{border-radius:7px;padding:8px 12px;font-weight:700;font-size:13px}
+.modes button{background:#e5ece9;color:#355663}.modes button.active,.floorNav button.active{background:#174b50;color:#fbf7eb}.modes button:hover:not(:disabled),.floorNav button:hover{background:#c2ded4;color:#104746}.modes button:disabled{color:#718081}
+#large{margin-left:auto;padding:0 4px;width:35px;height:34px;font-size:21px;background:transparent}
+.frame{width:100%;aspect-ratio:16/9.55;min-height:298px;position:relative;background:#173847;border-radius:13px;overflow:hidden;isolation:isolate}
+#still,#model,#heroPic,#object,.pinLayer{position:absolute;inset:0;width:100%;height:100%}
+#heroPic{object-fit:cover}.credit{position:absolute;left:0;right:0;bottom:0;justify-content:space-between;padding:48px 20px 15px;background:linear-gradient(transparent,#061d2fcd);color:#fff;pointer-events:none;gap:8px}
+#slideName{font-weight:700;letter-spacing:.35px;font-size:clamp(15px,1.24vw,23px)}.credit small{font-size:14px}
+.previous,.following{position:absolute;top:calc(50% - 21px);font:32px/1 Arial,sans-serif;background:#0f283cb8;color:white;width:37px;height:42px;border-radius:8px;backdrop-filter:blur(7px)}
+.previous{left:12px}.following{right:12px}#still button:hover{background:white}
+.strip{overflow-x:auto;scrollbar-width:thin;gap:8px;padding:10px 2px 7px;scrollbar-color:#a2c0b7 transparent}
+.strip button{flex:0 0 clamp(88px,8.1vw,131px);position:relative;border-radius:7px;overflow:hidden;background:#254451;outline-offset:2px;border:2px solid transparent}
+.strip img{width:100%;aspect-ratio:1.53;object-fit:cover;opacity:.88}
+.strip .active{border-color:#ffca76;box-shadow:0 0 0 2px #17454c}.strip .active img,.strip button:hover img{opacity:1}
+.strip span{color:white;font:bold 12px Bahnschrift,'Microsoft YaHei UI',sans-serif;position:absolute;bottom:0;left:0;background:#123744c7;padding:3px 6px;border-top-right-radius:6px}
+.route{padding-left:clamp(15px,1.79vw,31px);border-left:1px solid var(--line);min-width:0}
+#stamp{color:var(--orange);font-size:13px;letter-spacing:1.12px;padding-top:7px}.route h2,.pathTitle h2{font-size:clamp(20px,1.82vw,31px);line-height:1.32}
+.route h2{margin:10px 0 7px}#action{color:var(--sea);font-size:14px;font-weight:bold;line-height:1.62}.route p{font-size:13px;margin:7px 0 13px}
+.entry{gap:7px;flex-wrap:wrap}.entry a{font-size:13px;font-weight:bold;background:#e2ebe7;flex:1 0 auto;border-radius:8px;text-align:center;padding:12px 9px}.entry a:first-child{background:var(--sea);color:white}.entry a:hover{box-shadow:inset 0 0 0 2px #48af9c}
+.floorNav{border-top:1px solid var(--line);margin-top:20px;padding-top:17px;flex-wrap:wrap;gap:5px}.floorNav button{font:600 14px Bahnschrift,'Microsoft YaHei UI',sans-serif;padding:7px 12px;background:#e5ece9}
+.floorList h3{font-size:13px;color:#335966;font-weight:600;margin:13px 0 6px}
+.floorList button{width:100%;display:flex;align-items:center;text-align:left;gap:10px;padding:8px 7px;border-bottom:1px solid #dce6e1;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.floorList button small{color:#527073;min-width:19px;text-align:center;font-size:12px}.floorList button i{margin-left:auto;font-style:normal;color:#67818a}
+.floorList button.active{background:var(--mint);color:#094945;border-color:transparent;border-radius:7px}.floorList .free{color:var(--orange)}.floorList .free small{color:inherit}
+.path{margin-top:25px}.rule{align-items:center;gap:13px;color:var(--sea);margin-bottom:15px;letter-spacing:1px}.rule:after{content:'';flex:1;height:1px;background:var(--line)}.rule small{order:2;color:#5f7278}
+.pathTitle{margin:0 0 7px}.pathTitle a{font-size:13px;color:var(--sea);font-weight:bold;white-space:nowrap}.pathTitle a:hover{text-decoration:underline}
+.steps{margin-top:14px;flex-wrap:wrap;gap:5px 8px}.steps>i{width:12px;height:12px;border-right:1px solid var(--sea);border-top:1px solid var(--sea);transform:rotate(45deg);margin-right:6px;opacity:.5}
+.steps button{background:white;text-align:left;padding:10px 16px;border:1px solid var(--line);border-radius:8px;flex:1 0 121px;min-height:68px}.steps button.active{background:#dbf1e6;border-color:#348777}.steps button:hover{border-color:#218b83}
+.steps small{display:block;color:var(--sea);font-size:12px;margin-bottom:4px}.steps b{font-size:14px}
+#more{margin-top:28px}.addition{display:grid;grid-template-columns:146px 1fr auto;gap:20px;align-items:center;background:#e6eee9;padding:10px 18px 10px 10px;border-radius:10px;margin-top:9px}
+.addition img{width:100%;border-radius:6px;aspect-ratio:16/9;object-fit:cover}.addition h3{font-size:16px}.addition p{font-size:13px;margin-top:4px}.addition button{font-size:13px;color:var(--sea);padding:7px 0;text-align:left}.addition a{font-size:13px;font-weight:bold;border:1px solid #a3c6bf;padding:8px 11px;border-radius:7px}.addition a:hover{background:white}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(200px,1fr);gap:30px;margin-top:26px}
+.notebook p{font-size:13px;margin:8px 0}.notebook h3{font-size:15px}#sources{display:flex;gap:8px 15px;flex-wrap:wrap}.foot a{font-size:13px;color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+.files a{justify-content:space-between;gap:10px;background:white;padding:11px 13px;border-radius:7px;margin-top:8px;border:1px solid var(--line);text-decoration:none;font-weight:bold}.files a:hover{background:#e8f5f0}.files a small{color:var(--muted);text-align:right}
+footer{border-top:1px solid var(--line);margin:28px 0 0;padding:18px 0;font-size:12px;line-height:1.8;color:var(--muted)}footer span{float:right}
+#model{background-color:#cbdcd5;background-image:linear-gradient(#47696110 1px,transparent 1px),linear-gradient(90deg,#47696110 1px,transparent 1px);background-size:27px 27px}
+#object{display:block;cursor:grab;touch-action:none}.dragging #object{cursor:grabbing}.pinLayer{pointer-events:none}
+.pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);padding:6px 10px;background:#143544eb;color:white;white-space:nowrap;font-size:12px;border-radius:7px;box-shadow:0 3px 8px #011f2e24}
+.pin.on,.pin:hover{color:#113f3d;background:#ffe299;font-weight:bold}.pin.bay:not(.on){background:#94401ce8}
+.modelNote{position:absolute;left:12px;bottom:10px;color:#244348;background:#f9f9eddb;border-radius:6px;padding:5px 9px;pointer-events:none;font-size:11px}
+#orbit{position:absolute;right:9px;top:10px;display:flex;align-items:stretch;flex-direction:column;border-radius:9px;overflow:hidden;box-shadow:0 2px 7px #00384221}
+#orbit button{color:#1e4656;background:#fffef4e8;padding:8px 7px;font-weight:bold;font-size:12px;border-bottom:1px solid #c8d6cf}#orbit button:hover{background:#ffe7b5}
+body.zoomed{overflow:hidden}body.zoomed .hero{position:fixed;inset:0;z-index:12;background:#0f2836;display:flex;flex-direction:column;justify-content:center;gap:0;padding:14px max(16px,3vw) 0}
+body.zoomed .frame{aspect-ratio:auto;min-height:0;flex:1;border-radius:6px;background:#0c2332}body.zoomed #heroPic{object-fit:contain}
+body.zoomed .strip{flex:none;justify-content:safe center}body.zoomed .modes{justify-content:center}body.zoomed #large{color:white;border:1px solid #ffffff5e}
+@media(max-width:1170px){
+ .gridRoot{grid-template-columns:246px minmax(0,1fr)}#browse{padding:17px 13px 0}
+ .spread{grid-template-columns:minmax(0,1fr) 239px}.stats{gap:14px;margin-left:0}.stats span:nth-child(4){display:none}
+ .modes button{padding:8px;font-size:12px}.modes{gap:5px}.route{padding-left:15px}.floorNav button{padding:7px 10px}
+ .shelf img{width:58px;height:43px;flex-basis:58px}.shelf>button{gap:9px}.frame{min-height:295px}
+}
+@media(max-width:990px){
+ :root{--mast:68px;--gutter:23px}.gridRoot{display:block}.mast{padding:0 19px}.stats{display:none}
+ #drawer{display:block;font-size:21px;color:#e9f7ef;border:1px solid #86b5b755;width:33px;height:36px;border-radius:7px}
+ #browse{position:fixed;z-index:8;top:var(--mast);width:min(340px,87vw);bottom:0;left:0;visibility:hidden;transform:translateX(-101%)}
+ body.browsing #browse{visibility:visible;transform:none}#shade{position:fixed;inset:var(--mast) 0 0;z-index:7;background:#142f46aa}
+ .spread{grid-template-columns:minmax(0,1fr) 248px}
+}
+@media(max-width:760px){
+ :root{--mast:62px;--gutter:16px}.mast{padding:0 13px;gap:8px}.mast nav{gap:0}.mast nav a:first-child{display:none}.mast .city{font-size:12px;padding:10px 11px}
+ .identity{gap:9px}.identity svg{width:28px}.identity strong{font-size:15px;letter-spacing:0}.identity small{font-size:9px;letter-spacing:1px}
+ .title h1{font-size:24px}.paging{gap:4px}.paging button{width:32px;height:32px}.title{gap:7px}
+ .spread{display:block;margin-top:12px}.frame{min-height:0;aspect-ratio:16/10}.modes{margin-bottom:7px}
+ .route{border-left:0;padding:9px 0;position:relative}#stamp{padding-top:3px}.route h2{font-size:22px}.route p{font-size:14px}
+ .strip{gap:6px}.strip button{flex-basis:77px}#orbit{flex-direction:row;right:7px;top:auto;bottom:6px}.modelNote{display:none}.pin{font-size:11px;padding:5px}
+ .hero:has(#model:not([hidden])) .frame{aspect-ratio:1.23}.credit{padding:33px 12px 11px}
+ .addition{grid-template-columns:101px minmax(0,1fr);padding:9px;gap:10px}.addition p{font-size:12px}.addition a{grid-column:2;justify-self:start;padding:6px 8px}.addition button{padding:4px 0}.addition h3{font-size:14px}
+ .steps i{display:none}.foot{grid-template-columns:1fr;gap:20px}.steps button{flex-basis:110px}.floorNav{margin-top:14px}.path{margin-top:18px}
+ #place{font-size:12px;gap:6px}.modes button{padding:7px 9px}.previous,.following{width:30px;height:35px;font-size:25px}
+}
+@media(max-width:435px){.identity svg{display:none}.mast .city{padding:9px 8px}.modes button{font-size:12px;padding:8px 6px}.modes{gap:3px}#large{width:29px}.title h1{font-size:22px}.pathTitle h2{font-size:20px}.identity strong{font-size:14px}.identity small{font-size:8px}#place em{padding-left:6px;font-size:11px}}
+@media(max-width:350px){.paging{display:none}.modes button{font-size:11px}.identity small{letter-spacing:0}.mast .city{font-size:11px}.identity strong{font-size:12px}.mast{padding:0 7px}}
+
+#roomControl{display:flex;gap:12px;align-items:center;margin-top:10px;line-height:1.45;font-size:12px;color:#435b65}
+#tryIt{padding:9px 13px;flex:none;color:#633908;background:#ffdfaa;border:1px solid #eab771;border-radius:9px;font-size:13px;font-weight:bold}
+#tryIt:hover{background:#ffcf83;color:#39230e}
+body.zoomed #roomControl{justify-content:center;color:#e2efea}
+@media(max-width:560px){#roomControl{gap:7px;font-size:11px}#tryIt{padding:9px 10px;font-size:12px}}
+@media(max-height:460px){body.zoomed #fxHint{display:none}body.zoomed #roomControl{margin-top:4px}}
+</style>
+<meta name="description" content="放课后的风 · 学园都市。自由漫游 23 个学区，乘坐电车和巴士，走进 82 座场馆。非官方同人 3D 互动导览。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23097b75'/%3E%3Cpath d='M16 5v22M5 16h22M6 27L26 5' stroke='%23fffce3' stroke-width='2'/%3E%3C/svg%3E">
+<script defer src="assets/three-40e095ec567a52c0.js"></script>
+<script defer src="assets/atlas-3619150140d9f77f.js"></script>
+</head>
+<body>
+<header class="mast">
+ <div class="identity"><button type="button" id="drawer" aria-label="打开场馆目录" aria-expanded="false" data-cmd="drawer">☰</button>
+  <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M2 24l19 10 19-10v6L21 40 2 30z" fill="#ebad67"/><path d="M2 15l19 10 19-10v6L21 31 2 21z" fill="#7ad2bf"/><path d="m2 12 19-10 19 10-19 10zm11 0 8 4 8-4-8-4z" fill="#f8f2df" fill-rule="evenodd"/></svg>
+  <div><strong>学园都市　馆内图册</strong><small>ACADEMY CITY　/　INTERIORS</small></div>
+ </div>
+ <div class="stats" id="stat"></div>
+ <nav><a href="guide.html" title="打开全城导览">全城导览</a><a class="city" href="./#inside=menu" target="cityWalk">进入学园都市　↗</a></nav>
+</header>
+<div class="gridRoot">
+ <button id="shade" data-cmd="drawer" aria-label="收起目录" hidden></button>
+ <aside id="browse">
+  <div class="query"><label for="query"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 6 6"/></svg></label><input id="query" type="search" placeholder="搜地标、房间、玩法" autocomplete="off" aria-label="搜索地标、房间、玩法"></div>
+  <div id="areas" aria-label="按学区筛选"></div>
+  <div class="scope"><b id="current">全部场馆</b><small id="howMany"></small></div>
+  <div class="shelf" id="shelf"></div>
+ </aside>
+ <main id="page" tabindex="-1">
+  <div class="title"><div><div id="place"></div><h1 id="name"></h1></div><div class="paging"><button data-cmd="prevVenue" title="上一座场馆" aria-label="上一座场馆">←</button><button data-cmd="nextVenue" title="下一座场馆" aria-label="下一座场馆">→</button></div></div>
+  <div class="spread">
+   <div class="hero">
+    <div id="viewModes" class="modes" role="group" aria-label="预览方式">
+     <button data-cmd="mode:photo">实景</button>
+     <button data-cmd="mode:floor">单层剖视</button>
+     <button data-cmd="mode:explode">拆分全楼</button>
+     <button data-cmd="mode:detail">房间模型</button>
+     <button data-cmd="large" id="large" title="放大预览" aria-label="放大预览">⛶</button>
+    </div>
+    <div class="frame">
+     <div id="still"><img id="heroPic" alt="" decoding="sync">
+      <button class="previous" data-cmd="prev" title="上一张" aria-label="上一张">‹</button>
+      <button class="following" data-cmd="next" title="下一张" aria-label="下一张">›</button>
+      <div class="credit"><span id="slideName"></span><small id="count"></small></div>
+     </div>
+     <div id="model" hidden>
+      <canvas id="object" aria-label="立体剖面模型，拖动旋转，滚轮缩放"></canvas>
+      <div class="pinLayer"></div>
+      <div class="modelNote">拖动旋转　滚轮缩放　按住 Shift 拖动平移</div>
+      <div id="orbit"><button data-cmd="orb:in" aria-label="放大">＋</button><button data-cmd="orb:out" aria-label="缩小">−</button><button data-cmd="orb:top">俯视</button><button data-cmd="orb:home">复位</button><button data-cmd="orb:labels">标签</button><button data-cmd="orb:pause" id="toggle">暂停</button></div>
+     </div>
+    </div>
+    <div id="roomControl" hidden><button data-cmd="roomFx" id="tryIt" type="button"></button><span id="fxHint"></span></div>
+    <div class="strip" id="strip" aria-label="切换房间照片"></div>
+   </div>
+   <aside class="route">
+    <div id="stamp"></div>
+    <h2 id="roomName"></h2>
+    <div id="action"></div>
+    <p id="text"></p>
+    <div class="entry" id="entry"></div>
+    <div class="floorNav" id="floors"></div>
+    <div class="floorList" id="floorList"></div>
+   </aside>
+  </div>
+  <section class="path">
+   <div class="rule"><span>馆内路线</span><small id="howLong"></small></div>
+   <div class="pathTitle"><h2 id="story"></h2><a id="journey" target="cityWalk">从门厅出发　↗</a></div>
+   <p id="hook"></p>
+   <div class="steps" id="steps"></div>
+  </section>
+  <section id="more"></section>
+  <section class="foot">
+   <div class="notebook"><div class="rule"><span>取景笔记</span></div><h3 id="basis"></h3><p id="sourceText"></p><div id="sources"></div></div>
+   <div class="files"><div class="rule"><span>查看本馆</span></div><div id="downloads"></div></div>
+  </section>
+  <footer>地标参考系列作品与公开资料。室内尺寸、动线与操作剧情为本版创作，开放楼层仅表示可参观部分。　<span>AC　/　04</span></footer>
+ </main>
+</div>
+<noscript>请在支持 JavaScript 的浏览器中打开。照片也可从馆内实景目录查看。</noscript>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
