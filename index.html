@@ -1013,11 +1013,31 @@ body.inside #city:active{cursor:grabbing!important}
  #insideHud #iPad{left:10px}
 }
 
+
+/* Street navigator. Touch targets stay on screen at 320 px and landscape heights. */
+.footGroup {font-size:13px;letter-spacing:.11em;color:#197773;font-weight:800;margin:16px 0 8px}
+.footGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(216px,100%),1fr));gap:9px}
+.footRow,.departRow {display:flex;align-items:center;padding:13px 11px;gap:10px;text-align:left;border:1px solid #d2e3e4;border-radius:14px;background:#f3f7f6;color:#16495a;min-height:60px;transition:background .18s}
+.footRow:hover,.departRow:hover {background:#e4f3ee;border-color:#83bfb8}
+.footRow>i,.departRow>b {display:grid;place-items:center;font:700 15px/1 Bahnschrift,system-ui;color:white;background:#307991;border-radius:50%;width:34px;height:34px;flex:none}
+.footGrid:first-of-type .footRow>i,.footRow[data-do^="walk:"]>i {color:#136d6d;background:#c7e7d9}
+.footRow small,.departRow small {display:block;font-size:12px;font-weight:500;color:#51717a;margin-top:4px;line-height:1.46}
+.footRow .ic,.departRow .ic {margin-left:auto;height:17px;width:17px;flex:none}
+.departList {display:grid;gap:9px;margin-top:14px}
+.departRow>b {width:54px;border-radius:10px;height:39px}
+.departRow>span {font-size:16px;font-weight:680;flex:1}
+.departRow>time {font:bold 18px/1.34 Bahnschrift,system-ui;color:#22635f;white-space:nowrap;font-variant-numeric:tabular-nums}
+#home .launch .cityGo {color:#193e54;background:#ffde8e;border:1px solid #ffe2ac;box-shadow:0 8px 26px #092b4221;font-weight:800}
+#home .launch .cityGo:hover {background:#ffebb3;color:#16405a}
+@media(max-width:480px){.departRow{gap:7px;padding:12px 9px}.departRow>b{width:43px}.departRow .ic{display:none}.departRow>span{font-size:14px}.departRow>time{font-size:15px}.footRow{padding:10px}.footGroup {margin-top:11px}}
+
+.streetCompare {display:inline-flex;align-items:center;font-weight:650;font-size:14px;gap:6px;padding:9px 15px;border-radius:24px;background:#ffdf94;color:#183f44;text-decoration:none}
+.streetCompare:hover,.streetCompare:focus-visible {background:#ffd161;color:#173943;text-decoration:underline;text-underline-offset:3px}
 .netGuide{display:inline-block;white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:650;font-size:.92em;text-shadow:inherit;pointer-events:auto}.netGuide:hover{color:#ffda90}#load a{color:#0a6e68}#load{transition:opacity .5s} </style>
 <meta name="description" content="放课后的风 · 学园都市。自由漫游 23 个学区，乘坐电车和巴士，走进 82 座场馆。非官方同人 3D 互动导览。">
 
 <script defer src="assets/three-40e095ec567a52c0.js"></script>
-<script defer src="assets/index-3b311fca332cb8bb.js"></script>
+<script defer src="assets/index-643960a3a93d1d6d.js"></script>
 <style id="launch-layout">
 /* Leave the airship control its own space beside the launch controls on tablet widths. */
 @media (min-width:851px) and (max-width:1339px) and (min-height:521px) {
@@ -1060,7 +1080,7 @@ body.inside #city:active{cursor:grabbing!important}
  <div class="titleline"><span class="rules"></span> AFTER SCHOOL &nbsp; / &nbsp; 07</div>
  <h1>放课后的风</h1>
  <div class="opener">从地下水族馆到天文台，走进 82 座场馆。 <a class="netGuide" href="guide.html" target="_blank" rel="noopener">全城导览 ↗</a></div>
- <div class="launch"><button class="primary" data-do="start">进入漫游 <i data-ic="arrow"></i></button><button class="ghost innerTrip" data-do="innermenu" title="82 处场馆 · 按 F2 打开"><i data-ic="layers"></i> 馆内漫游</button><button class="ghost xGo" data-do="visits:23" title="全城巡礼 · 按反引号打开"><i data-ic="stamp"></i> 全城巡礼</button><button class="ghost dayGo nightGo" data-do="nightPass" title="搭悬挂单轨，乘太空电梯去看地球"><i data-ic="play"></i> 夜航券<small>自动同行</small></button><button class="ghost dayGo" data-do="outing" title="放课后一日券 · 自动散步、乘车和换层"><i data-ic="play"></i> 一日券</button><button class="textbtn" data-do="exp:0" title="扩建导览 · C"><i data-ic="layers"></i> 扩建导览</button></div>
+ <div class="launch"><button class="primary" data-do="start">进入漫游 <i data-ic="arrow"></i></button><button class="ghost cityGo" data-do="streets" title="街头漫步 · 风见广场和星轨商店街"><i data-ic="walk"></i> 街头漫步</button><button class="ghost innerTrip" data-do="innermenu" title="82 处场馆 · 按 F2 打开"><i data-ic="layers"></i> 馆内漫游</button><button class="ghost xGo" data-do="visits:23" title="全城巡礼 · 按反引号打开"><i data-ic="stamp"></i> 全城巡礼</button><button class="ghost dayGo nightGo" data-do="nightPass" title="搭悬挂单轨，乘太空电梯去看地球"><i data-ic="play"></i> 夜航券<small>自动同行</small></button><button class="ghost dayGo" data-do="outing" title="放课后一日券 · 自动散步、乘车和换层"><i data-ic="play"></i> 一日券</button></div>
  </div>
  <div id="edition"><button class="airGo" data-do="airStart:7" title="搭乘飞艇巡游二十三学区 · U"><i id="airSeal"></i>乘飞艇 <b></b> 23 学区巡航 <i data-ic="arrow"></i></button></div>
  <div id="status" class="status"></div>
@@ -1250,6 +1270,18 @@ body.inside #city:active{cursor:grabbing!important}
 
 
 <!-- halls -->
+
+
+<!-- grades -->
+
+
+<!-- streetscape -->
+
+
+<!-- streetlife -->
+
+
+<!-- wayfinding -->
 
 
 <!-- effects -->

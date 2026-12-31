@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23077666%22/%3E%3Cpath fill=%22%23fff%22 d=%22M20 17L23 3 26 6ZM20 17L8 11 5 14ZM20 17L27 27 31 25ZM20 17L17 34H23Z%22/%3E%3Ccircle cx=%2220%22 cy=%2217%22 r=%222.5%22 fill=%22%23ffda80%22/%3E%3C/svg%3E">
+<title>街景对照 · 放课后的风</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#103b43;--muted:#506c72;--jade:#077666;--rule:#cddad4;--milk:#f6f7ef;--gold:#ffda80;--tag:#133c48;--glass:#122e39cb}
+body{margin:0;background:var(--milk);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{appearance:none;border:0;padding:0;background:none;cursor:pointer;font:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #108878;outline-offset:3px}
+a,button,input{touch-action:manipulation}
+svg{flex:none;stroke-linecap:round;stroke-linejoin:round}
+.serif{font-family:"STSong","Songti SC","SimSun",serif}
+.shell{width:min(1372px,92vw);margin:auto}
+.row,.brand,header,.return,.thumb,.visit,.actions,.switch,.mark,.guide,.detail,.reveal,.step,.acts{display:flex;align-items:center}
+header{border-bottom:1px solid var(--rule);justify-content:space-between;padding:18px 0 15px;margin-bottom:clamp(19px,3.2vh,45px)}
+.brand{gap:12px;font-size:17px;font-weight:740;letter-spacing:.14em}
+.mark{width:44px;height:44px;border-radius:44px;justify-content:center;background:var(--jade);color:#fff}
+.brand small{display:block;font:700 10px/1.6 Arial,sans-serif;letter-spacing:.23em;color:var(--muted)}
+.return{gap:10px;font-weight:600;font-size:14px;color:var(--jade)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,23vw,318px);gap:clamp(20px,3vw,52px)}
+.stage{min-width:0}
+.eyebrow,.count,.code,.switch>span,.meta{font-family:Bahnschrift,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.12em;font-weight:650}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(26px,2.1vw,35px);letter-spacing:.042em;line-height:1.28}
+.detail{gap:15px;min-height:57px;justify-content:space-between;margin-bottom:15px}
+.eyebrow{font-size:11px;letter-spacing:.19em;color:var(--jade);line-height:1.63;margin-bottom:5px}
+.count{display:flex;align-items:baseline;gap:8px;font-size:16px;color:#72868a;line-height:1}
+.count b{font-size:32px;color:var(--ink);font-weight:520}
+.count span{font-weight:350;color:#76908e}
+.reveal{--reveal:27%;background:#c9e3ea;position:relative;width:100%;aspect-ratio:1440 / 848;isolation:isolate;overflow:hidden;border-radius:15px;user-select:none;touch-action:pan-y;box-shadow:0 9px 25px #29404412}
+.reveal img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;object-fit:cover}
+#old{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.ruler{position:absolute;top:0;bottom:0;left:var(--reveal);transform:translateX(-50%);width:3px;background:white;pointer-events:none;box-shadow:0 0 8px #191d2956}
+.knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;background:var(--jade);color:white;box-shadow:0 2px 14px #1736376e}
+.pill{position:absolute;z-index:1;pointer-events:none;top:16px;border-radius:25px;height:31px;padding:4px 14px;color:white;background:var(--glass);font-size:13px;font-weight:700;letter-spacing:.075em}
+.pill.old{left:16px}
+.pill.new{background:var(--gold);color:#173a44;right:16px}
+.reveal input{cursor:ew-resize;position:absolute;z-index:2;left:-12px;top:0;width:calc(100% + 24px);height:100%;margin:0;opacity:0;touch-action:pan-y}
+.reveal input::-webkit-slider-thumb{-webkit-appearance:none;display:block;width:24px;height:100%}
+.reveal:focus-within .knob{outline:3px solid var(--gold);outline-offset:2px}
+.switch{gap:14px;padding:12px 2px 15px;border-bottom:1px solid var(--rule);color:var(--muted);font-size:13px}
+.switch>span{flex:auto;letter-spacing:.03em;font-size:13px;font-weight:400}
+.switch button{color:var(--jade);font-weight:600;min-height:29px}
+.switch button:hover,.return:hover{text-decoration:underline;text-underline-offset:4px}
+.switch .split{height:13px;width:1px;background:var(--rule)}
+.actions{justify-content:space-between;align-items:flex-start;gap:22px;margin:18px 0}
+.actions p{font-size:16px;color:var(--ink);max-width:42em;line-height:1.76}
+.visit{gap:16px;justify-content:center;flex:none;font-size:15px;font-weight:700;background:var(--jade);color:white;padding:13px 24px;min-height:48px;border-radius:40px}
+.visit:hover{background:#035449}
+.guide{height:58px;justify-content:space-between;margin:0 0 13px;gap:12px}
+.guide h2{font-size:18px;letter-spacing:.05em}
+.acts{gap:8px}
+.step{border:1px solid #c0d0c7;justify-content:center;color:var(--jade);width:38px;height:38px;border-radius:50%}
+.step:hover{background:#deece3}
+nav{display:grid;gap:9px}
+.thumb{position:relative;width:100%;text-align:left;gap:14px;padding:7px;border:1px solid transparent;border-radius:12px}
+.thumb img{width:clamp(78px,7.2vw,104px);aspect-ratio:1.59;object-fit:cover;border-radius:7px;display:block;background:#c9e3ea}
+.thumb b{font-size:15px;font-weight:660;display:block;line-height:1.48}
+.thumb:hover{background:#e9efe8}
+.thumb[aria-pressed=true]{border-color:#4a9a8c;background:#e4f1ea;color:#056955}
+.thumb[aria-pressed=true]::after{content:"";width:7px;height:7px;background:var(--jade);border-radius:100%;display:block;margin-left:auto;margin-right:5px}
+.code{font-size:11px;color:#517473}
+footer{margin:22px 0 18px;padding:16px 0 6px;border-top:1px solid var(--rule);font-size:12px;line-height:1.8;color:#5a7574;display:flex;justify-content:space-between;gap:20px}
+.meta{white-space:nowrap;color:var(--jade);font-size:11px}
+@media(min-width:960px) and (max-height:885px){
+ .shell{max-width:min(1360px,calc(100vh * 1.36 + 125px))}header{padding:12px 0;margin-bottom:18px}
+ .detail,.guide{margin-bottom:11px}.thumb{padding:5px}.thumb img{width:clamp(81px,11.1vh,99px)}nav{gap:5px}.actions{margin:13px 0}
+ .switch{padding:7px 2px 9px}footer{margin-top:10px}
+}
+@media(max-width:959px){
+ .shell{width:min(94vw,800px)}main{grid-template-columns:1fr;gap:0}
+ header{padding:13px 0;margin-bottom:22px}.detail{margin-bottom:12px}
+ aside{border-top:1px solid var(--rule)}nav{grid-template-columns:repeat(3,1fr);gap:6px}
+ .guide{margin:9px 0 10px;height:44px}.thumb{padding:4px;gap:8px}
+ .thumb img{width:34%;aspect-ratio:1.39}.thumb b{font-size:14px}
+ .thumb[aria-pressed=true]::after{display:none}.visit{padding:12px 18px}
+ .actions{margin:14px 0 19px;align-items:center}.actions p{font-size:15px}
+}
+@media(max-width:580px){
+ .shell{width:92vw}.mark{width:37px;height:37px}.mark svg{width:30px}
+ .brand{gap:8px;font-size:15px}.brand small{font-size:8px}
+ header{margin-bottom:18px}.return{font-size:13px;gap:5px}
+ .count{font-size:13px;gap:4px}.count b{font-size:24px}.detail{gap:4px;min-height:48px}
+ h1{font-size:clamp(21px,5.7vw,28px)}.eyebrow{font-size:10px;margin-bottom:4px}
+ .pill{top:9px;font-size:11px;padding:2px 10px;height:23px}.pill.old{left:9px}.pill.new{right:9px}
+ .knob{width:36px;height:36px}.knob svg{width:23px}.ruler{width:2px}.reveal{border-radius:10px}
+ .switch{font-size:12px;gap:8px;padding:5px 1px 6px}.switch>span{font-size:12px;letter-spacing:0}
+ .actions{align-items:stretch;flex-direction:column;gap:11px;margin:12px 0 19px}.actions p{font-size:14px}
+ .visit{width:100%;min-height:44px;padding:10px 18px}
+ nav{grid-template-columns:repeat(2,1fr);gap:6px}.thumb img{width:35%;min-height:43px}
+ .thumb b{font-size:clamp(12px,3.3vw,14px)}.thumb{gap:7px}.code{font-size:10px}
+ .guide h2{font-size:16px}.guide{margin:9px 1px}.step{width:36px;height:36px}
+ footer{margin-top:16px;display:block}.meta{display:block;margin-top:7px}
+}
+@media(max-width:366px){.switch>span{font-size:11px}.switch{gap:5px}.thumb .code{letter-spacing:0}.thumb{gap:5px}.thumb img{width:30%}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <a class="brand" href="./">
+  <span class="mark"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" aria-hidden="true"><path d="M16 35l3-18h2l3 18M6 35h28" stroke="currentColor" stroke-width="1.7"/><g fill="#fff" transform="translate(20 17) rotate(24)"><path id="sail" d="M0 0Q-6-11 0-16L2-4Z"/><use href="#sail" transform="rotate(120)"/><use href="#sail" transform="rotate(240)"/></g><circle cx="20" cy="17" r="2.4" fill="#ffce74"/><path d="M3 30h8M28 28h7" stroke="#fff" stroke-width="1.6"/></svg></span>
+  <div>学园都市<small>ACADEMY CITY</small></div>
+ </a>
+ <a class="return" href="./">进入漫游<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16L16 4M5 4h11v11"/></svg></a>
+</header>
+<main>
+ <article class="stage">
+ <div class="detail">
+  <div aria-live="polite"><div id="eyebrow" class="eyebrow"></div><h1 id="headline"></h1></div>
+  <div class="count" aria-hidden="true"><b id="number">01</b><span>/</span>06</div>
+ </div>
+ <figure>
+  <div class="reveal" id="canvas">
+   <img alt="" id="now" draggable="false" width="1440" height="848">
+   <img alt="" id="old" draggable="false" width="1440" height="848">
+   <span class="pill old" id="tagOld">改建前</span>
+   <span class="pill new" id="tagNew">现在</span>
+   <div class="ruler"><span class="knob"><svg viewBox="0 0 28 24" width="29" height="25" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l-6 6 6 6M19 6l6 6-6 6"/></svg></span></div>
+   <input id="slider" type="range" min="0" max="100" value="27" aria-label="新旧街景对照，向左拖动查看新街景">
+  </div>
+  <figcaption class="switch">
+   <span>左右拖动，比较同一机位</span>
+   <button id="was">看旧景</button><i class="split"></i><button id="half">对照</button><i class="split"></i><button id="is">看新景</button>
+  </figcaption>
+ </figure>
+ <div class="actions">
+  <p id="story"></p>
+  <a class="visit" id="visit" href="./"><span id="go">到这里走走</span><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 9h17M13 3l6 6-6 6"/></svg></a>
+ </div>
+ </article>
+ <aside>
+  <div class="guide"><h2>沿街六景</h2><div class="acts">
+   <button id="prev" class="step" aria-label="上一处"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 4l-6 6 6 6"/></svg></button>
+   <button id="next" class="step" aria-label="下一处"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M8 4l6 6-6 6"/></svg></button>
+  </div></div>
+  <nav id="list" aria-label="选择街景"></nav>
+ </aside>
+</main>
+<footer><span>两版均为本项目实机截图，拍摄坐标和镜头方向相同。街区与步行设施为同人补设。</span><span class="meta">AFTER SCHOOL　 /　STREET ARCHIVE</span></footer>
+</div>
+<script>
+const images={"mistRoad":["streets/mistRoad-before.jpg","streets/mistRoad-after.jpg"],"windgate":["streets/windgate-before.jpg","streets/windgate-after.jpg"],"cascade":["streets/cascade-before.jpg","streets/cascade-after.jpg"],"arcade15":["streets/arcade15-before.jpg","streets/arcade15-after.jpg"],"hillView":["streets/hillView-before.jpg","streets/hillView-after.jpg"],"lightRail":["streets/lightRail-before.jpg","streets/lightRail-after.jpg"]};
+const data=[
+ ['mistRoad','07','双拱步桥','第七迷雾的双拱步桥','沿着七福神商店街东口的楼梯过街，桥上能看到无窗大楼。走到另一头，可以在百货露台喝杯红茶。','走过双拱桥','walk=mistLink','DAY'],
+ ['windgate','07','风见广场','从学舍之园到车站','电车从二层步道旁经过，放学巴士在脚下停靠。走到发车屏前按 E，选一条线，等车到站。','步行去换乘','walk=transferDeck','DAY'],
+ ['cascade','02','水阶风钟','单轨旁的水阶与风钟','在玻璃顶棚下穿过高架，沿着水阶走向南广场。靠近风钟按 E，看看黄昏和入夜后的灯光。','沿步道去风钟','walk=overpass','DAY'],
+ ['arcade15','15','星轨商店街','高架下的夜市','沿拱廊看灯箱和街边小店，留意往来的配送机器人。登上二层观景桥，还能从上方望见夜市。','夜游商店街','walk=starMarket&at=2','NIGHT'],
+ ['hillView','01','弧光坂','坡顶望向玻璃街区','原来镜头悬在半空，现在脚下是人行道。向北下坡走过第一个路口，车流沿着远处的弯道转向。','从坡顶出发','view=hillView','DAY'],
+ ['lightRail','07','全息路网','风之广场的实时投影','每一颗白色光点都对应城内一辆正在运营的车。按 E 依次查看电车、巴士、悬挂单轨、地下铁，再按一次回到全网。','去投影台','view=lightRail&at=2','NIGHT']
+];
+const $=id=>document.getElementById(id),range=$('slider'),pad=n=>String(n).padStart(2,'0');
+let index=0;
+const buttons=data.map(([key,d,title],i)=>{
+ const b=document.createElement('button');b.className='thumb';
+ b.innerHTML='<img alt="" width="108" src="'+images[key][1]+'"><span><span class="code">D'+d+'</span><b>'+title+'</b></span>';
+ b.onclick=()=>showScene(i);$('list').append(b);return b
+});
+function split(v){
+ const x=Math.max(0,Math.min(100,+v));range.value=x;
+ $('canvas').style.setProperty('--reveal',x+'%');
+ $('tagOld').hidden=x<17;$('tagNew').hidden=x>83;
+ range.setAttribute('aria-valuetext','旧景占 '+x+'%，新景占 '+(100-x)+'%')
+}
+function showScene(i){
+ index=(i+data.length)%data.length;
+ const [key,d,name,title,note,act,route,clock]=data[index],pair=images[key];
+ $('headline').textContent=title;
+ $('eyebrow').textContent='第 '+d+' 学区　 /　 '+clock;
+ $('story').textContent=note;$('number').textContent=pad(index+1);
+ $('old').src=pair[0];$('old').alt=name+'改建前';$('now').src=pair[1];$('now').alt=name+'当前街景';
+ $('visit').href='./#'+route;$('go').textContent=act;
+ buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(index===j)));
+ try{history.replaceState(null,'','#'+key)}catch(e){}
+ split(27)
+}
+$('prev').onclick=()=>showScene(index-1);$('next').onclick=()=>showScene(index+1);
+range.oninput=()=>split(range.value);
+$('is').onclick=()=>split(0);$('was').onclick=()=>split(100);$('half').onclick=()=>split(50);
+function goHash(){showScene(Math.max(0,data.findIndex(d=>d[0]===location.hash.slice(1))))}
+addEventListener('hashchange',goHash);goHash();
+</script>
+</body></html>
